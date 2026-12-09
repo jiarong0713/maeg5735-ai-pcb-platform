@@ -1539,28 +1539,17 @@ def main():
                 except Exception as exc:
                     st.error(f"CSV error: {exc}")
 
-    # ==================== COLLAPSED EXTERNAL STANDARDS & ENTERPRISE KNOWLEDGE BASE ====================
-    kb_stats = get_kb_stats(active_kb)
+    # ==================== COLLAPSED STANDARDS & RULES ====================
     kb_exp_title = (
-        f"External Standards & Enterprise Knowledge Base ({kb_stats['present_pdfs']} PDFs · {kb_stats['erc_rules'] + kb_stats['layout_rules'] + kb_stats['enterprise_rules']} Rules)"
+        "Standards & Rules"
         if lang == "en"
-        else (
-            f"外置国际标准与企业规范知识库（{kb_stats['present_pdfs']} 份官方 PDF · {kb_stats['erc_rules'] + kb_stats['layout_rules'] + kb_stats['enterprise_rules']} 条规则 · 纯本地零 API）"
-            if lang == "zh_CN"
-            else f"外置國際標準與企業規範知識庫（{kb_stats['present_pdfs']} 份官方 PDF · {kb_stats['erc_rules'] + kb_stats['layout_rules'] + kb_stats['enterprise_rules']} 條規則 · 純本地零 API）"
-        )
+        else ("标准规范库" if lang == "zh_CN" else "標準規範庫")
     )
     with st.expander(kb_exp_title, expanded=False):
-        km1, km2, km3, km4 = st.columns(4)
-        km1.metric("Official PDFs" if lang == "en" else ("官方标准 PDF" if lang == "zh_CN" else "官方標準 PDF"), f"{kb_stats['present_pdfs']} / {kb_stats['total_docs']}")
-        km2.metric("ERC Rules" if lang == "en" else ("ERC 电气规则" if lang == "zh_CN" else "ERC 電氣規則"), f"{kb_stats['erc_rules']}")
-        km3.metric("PCB Layout Rules" if lang == "en" else ("PCB 布局规范" if lang == "zh_CN" else "PCB 佈局規範"), f"{kb_stats['layout_rules']}")
-        km4.metric("Enterprise Rules" if lang == "en" else ("企业自定义规则" if lang == "zh_CN" else "企業自訂規則"), f"{kb_stats['enterprise_rules']}")
-
         kb_t1, kb_t2, kb_t3 = st.tabs([
-            "Official PDF Library (data/knowledge/)" if lang == "en" else ("官方标准 PDF 文档库" if lang == "zh_CN" else "官方標準 PDF 文件庫"),
-            "External Rulebook (standards_kb.json)" if lang == "en" else ("外置规则库明细 (JSON)" if lang == "zh_CN" else "外置規則庫明細 (JSON)"),
-            "Enterprise Custom Rules Upload" if lang == "en" else ("导入企业自定义规范" if lang == "zh_CN" else "匯入企業自訂規範"),
+            "PDF Library" if lang == "en" else ("标准文档" if lang == "zh_CN" else "標準文件"),
+            "Rules" if lang == "en" else ("规则明细" if lang == "zh_CN" else "規則明細"),
+            "Import Rules" if lang == "en" else ("导入规则" if lang == "zh_CN" else "匯入規則"),
         ])
 
         with kb_t1:
@@ -1570,13 +1559,13 @@ def main():
             sel_doms = kf1.multiselect(
                 "Domain",
                 options=domains,
-                placeholder="Filter by domain" if lang == "en" else ("按领域筛选" if lang == "zh_CN" else "按領域篩選"),
+                placeholder="Domain" if lang == "en" else ("领域" if lang == "zh_CN" else "領域"),
                 key="kb_dom_filter",
                 label_visibility="collapsed",
             )
             kb_q = kf2.text_input(
                 "Search PDF",
-                placeholder="Search standard code, issuer, or title (e.g., IEC 61000, TI, ST, CAN)..." if lang == "en" else ("搜索标准编号、厂商或标题（如 IEC 61000、TI、ST、CAN）..." if lang == "zh_CN" else "搜尋標準編號、廠商或標題（如 IEC 61000、TI、ST、CAN）..."),
+                placeholder="Search code, issuer, title..." if lang == "en" else ("搜索编号、厂商、标题..." if lang == "zh_CN" else "搜尋編號、廠商、標題..."),
                 key="kb_doc_q",
                 label_visibility="collapsed",
             )
@@ -1599,7 +1588,6 @@ def main():
                     "Issuer": d.get("issuer", ""),
                     "Title": d.get("title", ""),
                     "Size (KB)": d.get("size_kb", 0.0),
-                    "Status": "Local PDF" if d.get("exists_on_disk") else "Reference",
                 }
                 for d in filt_docs
             ])
@@ -1619,7 +1607,7 @@ def main():
                 chosen_id = chosen_doc.get("doc_id") or chosen_doc["abs_path"]
                 if st.session_state.get("kb_pdf_ready_id") == chosen_id:
                     dl_c2.download_button(
-                        "Download PDF" if lang == "en" else ("下载选中 PDF" if lang == "zh_CN" else "下載選中 PDF"),
+                        "Download PDF" if lang == "en" else ("下载 PDF" if lang == "zh_CN" else "下載 PDF"),
                         data=read_file_bytes(chosen_doc["abs_path"]),
                         file_name=os.path.basename(chosen_doc["abs_path"]),
                         mime="application/pdf",
@@ -1628,7 +1616,7 @@ def main():
                     )
                 else:
                     if dl_c2.button(
-                        "Prepare PDF" if lang == "en" else ("准备下载 PDF" if lang == "zh_CN" else "準備下載 PDF"),
+                        "Prepare PDF" if lang == "en" else ("准备下载" if lang == "zh_CN" else "準備下載"),
                         use_container_width=True,
                         key="btn_prep_kb_pdf",
                     ):
@@ -1641,33 +1629,27 @@ def main():
                 rule_rows.append({
                     "Rule ID": r.get("rule_id", ""),
                     "Type": "ERC",
-                    "Source": r.get("source", "international_standard"),
                     "Standard Ref": r.get("standard_ref", ""),
                     "Linked PDFs": ", ".join(r.get("source_doc_ids", [])),
-                    "Enabled": r.get("enabled", True),
                 })
             for r in active_kb.get("layout_rules", {}).get("category_rules", []):
                 rule_rows.append({
                     "Rule ID": r.get("rule_id", ""),
                     "Type": "PCB Layout",
-                    "Source": "international_standard",
                     "Standard Ref": ", ".join(r.get("categories", [])),
                     "Linked PDFs": ", ".join(r.get("source_doc_ids", [])),
-                    "Enabled": True,
                 })
             for r in active_kb.get("enterprise_custom_rules", []):
                 rule_rows.append({
                     "Rule ID": r.get("rule_id", ""),
-                    "Type": f"Enterprise ({r.get('scope', 'erc').upper()})",
-                    "Source": "enterprise_policy",
+                    "Type": f"Custom ({r.get('scope', 'erc').upper()})",
                     "Standard Ref": r.get("standard_ref", ""),
                     "Linked PDFs": ", ".join(r.get("source_doc_ids", [])),
-                    "Enabled": r.get("enabled", True),
                 })
             st.dataframe(pd.DataFrame(rule_rows), width="stretch", hide_index=True, height=320)
             kb_json_bytes = read_file_bytes(DEFAULT_KB_PATH)
             st.download_button(
-                "Download standards_kb.json" if lang == "en" else ("下载外置规则库 standards_kb.json" if lang == "zh_CN" else "下載外置規則庫 standards_kb.json"),
+                "Export JSON" if lang == "en" else ("导出 JSON" if lang == "zh_CN" else "匯出 JSON"),
                 data=kb_json_bytes,
                 file_name="standards_kb.json",
                 mime="application/json",
@@ -1675,29 +1657,20 @@ def main():
             )
 
         with kb_t3:
-            st.caption(
-                "Upload a custom enterprise JSON file to append or override ERC / PCB Layout rules locally (zero external APIs required)."
-                if lang == "en"
-                else (
-                    "上传企业自定义 JSON 规则文件即可本地热合并 ERC 与 PCB 布局规范（纯本地运行，无需任何外部 API）。"
-                    if lang == "zh_CN"
-                    else "上傳企業自訂 JSON 規則檔案即可本地熱合併 ERC 與 PCB 佈局規範（純本地執行，無需任何外部 API）。"
-                )
-            )
-            u_c1, u_c2 = st.columns([3.0, 1.0], vertical_alignment="center")
-            up_kb = u_c1.file_uploader("Enterprise JSON", type=["json"], key="kb_json_uploader", label_visibility="collapsed")
+            u_c1, u_c2 = st.columns([3.0, 0.9], vertical_alignment="center")
+            up_kb = u_c1.file_uploader("JSON", type=["json"], key="kb_json_uploader", label_visibility="collapsed")
             if up_kb is not None:
                 try:
                     parsed_custom = json.loads(up_kb.read().decode("utf-8"))
                     if isinstance(parsed_custom, dict):
                         st.session_state["custom_kb"] = parsed_custom
-                        st.success("Custom enterprise rules merged!" if lang == "en" else ("企业自定义规则已实时合并生效！" if lang == "zh_CN" else "企業自訂規則已即時合併生效！"))
+                        st.success("Merged" if lang == "en" else "已生效")
                     else:
-                        st.error("JSON root must be an object.")
+                        st.error("Invalid JSON object.")
                 except Exception as exc:
-                    st.error(f"JSON parse error: {exc}")
+                    st.error(f"JSON error: {exc}")
             if u_c2.button(
-                "Reset KB" if lang == "en" else ("恢复默认知识库" if lang == "zh_CN" else "恢復預設知識庫"),
+                "Reset" if lang == "en" else ("重置" if lang == "zh_CN" else "重設"),
                 width="stretch",
                 disabled=(st.session_state.get("custom_kb") is None),
                 key="btn_reset_kb",

@@ -347,6 +347,23 @@ def load_base_kb() -> dict:
     return load_knowledge_base()
 
 
+@st.cache_data
+def read_file_bytes(path: str) -> bytes:
+    with open(path, "rb") as f:
+        return f.read()
+
+
+@st.cache_data
+def build_library_display_df(df: pd.DataFrame, lang: str) -> pd.DataFrame:
+    disp = df[[
+        "id", "category", "mpn", "manufacturer", "voltage_v", "cost_tier",
+        "power_mw", "width_mm", "height_mm", "interface", "temp_min_c", "temp_max_c", "perf_score"
+    ]].copy()
+    disp["category"] = disp["category"].map(lambda c: cat_label(c, lang))
+    disp["cost_tier"] = disp["cost_tier"].map(lambda k: PART_TIER_LABELS[k][lang])
+    return disp.rename(columns={"cost_tier": t("col_cost_tier", lang)})
+
+
 @st.cache_resource
 def get_trained_surrogate(
     h1: int = 32,
@@ -651,8 +668,10 @@ def make_eda_pcb_figure(
 
     fig.update_layout(
         title=dict(text=title, font=dict(size=13.5, color="#EDEDEF")),
-        xaxis=dict(title="X (mm)", color="#8A8F98", range=[-3, board_w + 3], scaleanchor="y", scaleratio=1, showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False),
-        yaxis=dict(title="Y (mm)", color="#8A8F98", range=[-3, board_h + 3], showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False),
+        xaxis=dict(title="X (mm)", color="#8A8F98", range=[-3, board_w + 3], scaleanchor="y", scaleratio=1, showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False, fixedrange=True),
+        yaxis=dict(title="Y (mm)", color="#8A8F98", range=[-3, board_h + 3], showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False, fixedrange=True),
+        dragmode=False,
+        hovermode=False,
         height=height,
         margin=dict(l=45, r=20, t=42, b=40),
         plot_bgcolor="#08130F",
@@ -733,7 +752,7 @@ def main():
         lang_choice = st.selectbox(
             "Language",
             options=list(LANG_OPTIONS.keys()),
-            index=1,
+            index=0,
             label_visibility="collapsed",
             key="ui_lang_sel",
         )
@@ -1189,7 +1208,7 @@ def main():
                 layout_res["best_boxes"], nets, eff_w, eff_h,
                 f"{t('layout_after', lang)} ({int(eff_w)}×{int(eff_h)} mm)", lang, show_traces=show_traces, height=540,
             )
-            st.plotly_chart(fig_opt, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_opt, use_container_width=True, config={"staticPlot": True, "displayModeBar": False})
         with p_right:
             for b in sorted(layout_res["best_boxes"], key=lambda x: x["refdes"]):
                 col_dot = EDA_STROKE.get(b["emi_zone"], "#CBD5E1")
@@ -1206,13 +1225,13 @@ def main():
             st.plotly_chart(
                 make_eda_pcb_figure(layout_res["init_boxes"], nets, eff_w, eff_h, t("layout_before", lang), lang, show_traces=show_traces, height=460),
                 use_container_width=True,
-                config={"displayModeBar": False},
+                config={"staticPlot": True, "displayModeBar": False},
             )
         with lc2:
             st.plotly_chart(
                 make_eda_pcb_figure(layout_res["best_boxes"], nets, eff_w, eff_h, t("layout_after", lang), lang, show_traces=show_traces, height=460),
                 use_container_width=True,
-                config={"displayModeBar": False},
+                config={"staticPlot": True, "displayModeBar": False},
             )
 
     st.markdown(f"###### {t('layout_rules', lang)}")
@@ -1459,8 +1478,9 @@ def main():
         }
         sort_choice = r3_c1.selectbox(t("lib_sort", lang), options=list(sort_options.keys()), format_func=lambda k: sort_options[k], key="lib_sort_sel", label_visibility="collapsed")
 
-        view_df = df.copy()
+        view_df = df
         if "cost_tier" not in view_df.columns:
+            view_df = view_df.copy()
             view_df["cost_tier"] = view_df["price_hkd"].map(part_cost_tier)
         if cat_filter:
             view_df = view_df[view_df["category"].isin(cat_filter)]
@@ -1473,7 +1493,8 @@ def main():
             view_df = view_df[view_df["interface"].str.contains(pattern, case=False, na=False)]
         if tier_filter:
             view_df = view_df[view_df["cost_tier"].isin(tier_filter)]
-        view_df = view_df[(view_df["power_mw"] >= power_rng[0]) & (view_df["power_mw"] <= power_rng[1])]
+        if power_rng[0] > pw_min or power_rng[1] < pw_max:
+            view_df = view_df[(view_df["power_mw"] >= power_rng[0]) & (view_df["power_mw"] <= power_rng[1])]
         if search_q.strip():
             q = search_q.strip().lower()
             view_df = view_df[
@@ -1498,13 +1519,8 @@ def main():
                 st.session_state.pop(k, None)
             st.rerun()
 
-        disp_df = view_df[[
-            "id", "category", "mpn", "manufacturer", "voltage_v", "cost_tier",
-            "power_mw", "width_mm", "height_mm", "interface", "temp_min_c", "temp_max_c", "perf_score"
-        ]].copy()
-        disp_df["category"] = disp_df["category"].map(lambda c: cat_label(c, lang))
-        disp_df["cost_tier"] = disp_df["cost_tier"].map(lambda k: PART_TIER_LABELS[k][lang])
-        disp_df = disp_df.rename(columns={"cost_tier": t("col_cost_tier", lang)})
+        lib_disp_all = build_library_display_df(df, lang)
+        disp_df = lib_disp_all.loc[view_df.index]
         st.dataframe(disp_df, width="stretch", hide_index=True, height=460)
 
         with st.expander(t("lib_upload_exp", lang), expanded=False):
@@ -1600,16 +1616,24 @@ def main():
                     label_visibility="collapsed",
                 )
                 chosen_doc = avail_pdfs[pick_idx]
-                with open(chosen_doc["abs_path"], "rb") as pf:
-                    pdf_bytes = pf.read()
-                dl_c2.download_button(
-                    "Download PDF" if lang == "en" else ("下载选中 PDF" if lang == "zh_CN" else "下載選中 PDF"),
-                    data=pdf_bytes,
-                    file_name=os.path.basename(chosen_doc["abs_path"]),
-                    mime="application/pdf",
-                    use_container_width=True,
-                    key="btn_dl_kb_pdf",
-                )
+                chosen_id = chosen_doc.get("doc_id") or chosen_doc["abs_path"]
+                if st.session_state.get("kb_pdf_ready_id") == chosen_id:
+                    dl_c2.download_button(
+                        "Download PDF" if lang == "en" else ("下载选中 PDF" if lang == "zh_CN" else "下載選中 PDF"),
+                        data=read_file_bytes(chosen_doc["abs_path"]),
+                        file_name=os.path.basename(chosen_doc["abs_path"]),
+                        mime="application/pdf",
+                        use_container_width=True,
+                        key="btn_dl_kb_pdf",
+                    )
+                else:
+                    if dl_c2.button(
+                        "Prepare PDF" if lang == "en" else ("准备下载 PDF" if lang == "zh_CN" else "準備下載 PDF"),
+                        use_container_width=True,
+                        key="btn_prep_kb_pdf",
+                    ):
+                        st.session_state["kb_pdf_ready_id"] = chosen_id
+                        st.rerun()
 
         with kb_t2:
             rule_rows = []
@@ -1641,8 +1665,7 @@ def main():
                     "Enabled": r.get("enabled", True),
                 })
             st.dataframe(pd.DataFrame(rule_rows), width="stretch", hide_index=True, height=320)
-            with open(DEFAULT_KB_PATH, "rb") as kf:
-                kb_json_bytes = kf.read()
+            kb_json_bytes = read_file_bytes(DEFAULT_KB_PATH)
             st.download_button(
                 "Download standards_kb.json" if lang == "en" else ("下载外置规则库 standards_kb.json" if lang == "zh_CN" else "下載外置規則庫 standards_kb.json"),
                 data=kb_json_bytes,

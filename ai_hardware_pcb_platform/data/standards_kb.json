@@ -1,0 +1,659 @@
+{
+  "metadata": {
+    "version": "3.1.0",
+    "name": "External International Hardware Standards & Enterprise Rules Knowledge Base",
+    "description": "Local zero-API externalized engineering standards, protocol ERC constraints, IPC/vendor PCB layout rules, and traceable official PDF corpus.",
+    "knowledge_dir": "data/knowledge",
+    "local_only_no_api": true,
+    "last_updated": "2026-12-09"
+  },
+  "documents": [
+    {
+      "doc_id": "TI_SLVA773",
+      "code": "TI SLVA773",
+      "title": "Five Steps to a Good PCB Layout of the Boost Converter",
+      "domain": "Power",
+      "issuer": "Texas Instruments",
+      "relative_path": "application_notes/power/TI SLVA773 — Five Steps to a Good PCB Layout of the Boost Converter.pdf",
+      "applies_to_categories": ["DCDC_BuckBoost", "PMIC_BMS", "Motor_Driver", "Power_MOSFET"]
+    },
+    {
+      "doc_id": "TI_SLYT614",
+      "code": "TI SLYT614",
+      "title": "Five Steps to a Great PCB Layout for a Step-Down Converter",
+      "domain": "Power",
+      "issuer": "Texas Instruments",
+      "relative_path": "application_notes/power/TI SLYT614 — Five Steps to a Great PCB Layout for a Step-Down Converter.pdf",
+      "applies_to_categories": ["DCDC_BuckBoost", "PMIC_BMS"]
+    },
+    {
+      "doc_id": "ADI_MT101",
+      "code": "ADI MT-101",
+      "title": "Decoupling Techniques",
+      "domain": "Power",
+      "issuer": "Analog Devices",
+      "relative_path": "application_notes/power/Analog Devices MT-101 — Decoupling Techniques.pdf",
+      "applies_to_categories": ["MCU", "FPGA_SoC", "DSP_AI", "ADC_DAC", "OpAmp_AFE", "LDO_Regulator", "DCDC_BuckBoost"]
+    },
+    {
+      "doc_id": "ADI_MT031",
+      "code": "ADI MT-031",
+      "title": "Grounding Data Converters and Solving the Mystery of AGND and DGND",
+      "domain": "Analog",
+      "issuer": "Analog Devices",
+      "relative_path": "application_notes/analog/Analog Devices MT-031 — Grounding Data Converters.pdf",
+      "applies_to_categories": ["ADC_DAC", "OpAmp_AFE", "IMU_Motion", "Env_Sensor"]
+    },
+    {
+      "doc_id": "ADI_MIXED_SIGNAL",
+      "code": "ADI Mixed-Signal Guide",
+      "title": "ADI Mixed-Signal PCB Layout Guide",
+      "domain": "Analog",
+      "issuer": "Analog Devices",
+      "relative_path": "application_notes/analog/ADI Mixed-Signal PCB Layout Guide.pdf",
+      "applies_to_categories": ["ADC_DAC", "OpAmp_AFE", "Audio_Video", "LDO_Regulator"]
+    },
+    {
+      "doc_id": "TI_SPRAAR7J",
+      "code": "TI SPRAAR7J",
+      "title": "High-Speed Interface Layout Guidelines",
+      "domain": "High-Speed",
+      "issuer": "Texas Instruments",
+      "relative_path": "application_notes/high_speed/TI_SPRAAR7J_High_Speed_Layout.pdf",
+      "applies_to_categories": ["FPGA_SoC", "DSP_AI", "Memory_Flash", "Memory_RAM", "USB_Ethernet", "Audio_Video"]
+    },
+    {
+      "doc_id": "ADI_AN1142",
+      "code": "ADI AN-1142",
+      "title": "Techniques for High Speed ADC PCB Layout",
+      "domain": "High-Speed",
+      "issuer": "Analog Devices",
+      "relative_path": "application_notes/high_speed/ADI AN-1142 High Speed ADC PCB Layout.pdf",
+      "applies_to_categories": ["ADC_DAC", "OpAmp_AFE", "Clock_Timing"]
+    },
+    {
+      "doc_id": "TI_SLVA680A",
+      "code": "TI SLVA680A",
+      "title": "ESD Protection Layout Guide",
+      "domain": "Protection & ESD",
+      "issuer": "Texas Instruments",
+      "relative_path": "application_notes/protection/TI SLVA680A — ESD Protection Layout Guide.pdf",
+      "applies_to_categories": ["ESD_TVS", "USB_Ethernet", "Industrial_Bus", "Display_HMI"]
+    },
+    {
+      "doc_id": "ST_AN1709",
+      "code": "ST AN1709",
+      "title": "EMC Design Guide for STM8, STM32 and Legacy MCUs",
+      "domain": "EMC",
+      "issuer": "STMicroelectronics",
+      "relative_path": "application_notes/EMC/ST AN1709 — EMC Design Guide for STM8, STM32 and Legacy MCUs.pdf",
+      "applies_to_categories": ["MCU", "Clock_Timing", "ESD_TVS", "DCDC_BuckBoost"]
+    },
+    {
+      "doc_id": "ST_AN2586",
+      "code": "ST AN2586",
+      "title": "Getting Started with STM32F10xxx Hardware Development",
+      "domain": "MCU",
+      "issuer": "STMicroelectronics",
+      "relative_path": "application_notes/MCU/ST_AN2586_STM32_Hardware_Development.pdf",
+      "applies_to_categories": ["MCU", "Clock_Timing"]
+    },
+    {
+      "doc_id": "KICAD_GUIDE",
+      "code": "KiCad Guide",
+      "title": "KiCad Getting Started — Schematic & PCB Workflow",
+      "domain": "Design Guide",
+      "issuer": "KiCad Project",
+      "relative_path": "design_guides/KiCad/KiCad Getting Started.pdf",
+      "applies_to_categories": ["MCU", "Display_HMI"]
+    },
+    {
+      "doc_id": "TI_SLLA479",
+      "code": "TI SLLA479",
+      "title": "Meeting the Timing Requirements of CAN FD in Isolated CAN Systems",
+      "domain": "Protocols",
+      "issuer": "Texas Instruments",
+      "relative_path": "protocols/CAN/TI SLLA479 — Meeting the Timing Requirements of CAN FD in Isolated CAN Systems.pdf",
+      "applies_to_categories": ["Industrial_Bus", "Digital_Isolator"]
+    },
+    {
+      "doc_id": "TI_SLLA270",
+      "code": "TI SLLA270",
+      "title": "Controller Area Network Physical Layer Requirements",
+      "domain": "Protocols",
+      "issuer": "Texas Instruments",
+      "relative_path": "protocols/CAN/TI_SLLA270_CAN_Physical_Layer.pdf",
+      "applies_to_categories": ["Industrial_Bus"]
+    },
+    {
+      "doc_id": "TI_SNLA387",
+      "code": "TI SNLA387",
+      "title": "Ethernet PHY PCB Design Layout Checklist",
+      "domain": "Protocols",
+      "issuer": "Texas Instruments",
+      "relative_path": "protocols/Ethernet/TI SNLA387 — Ethernet PHY PCB Design Layout Checklist.pdf",
+      "applies_to_categories": ["USB_Ethernet"]
+    },
+    {
+      "doc_id": "ST_AN4879",
+      "code": "ST AN4879",
+      "title": "USB Hardware and PCB Guidelines using STM32 MCUs",
+      "domain": "Protocols",
+      "issuer": "STMicroelectronics",
+      "relative_path": "protocols/USB/ST_AN4879_USB_Hardware_PCB_Guidelines.pdf",
+      "applies_to_categories": ["USB_Ethernet", "MCU", "ESD_TVS"]
+    },
+    {
+      "doc_id": "ESPRESSIF_ESP32_HW",
+      "code": "Espressif ESP32 HW v1.9",
+      "title": "ESP32 Hardware Design Guidelines v1.9",
+      "domain": "Protocols",
+      "issuer": "Espressif Systems",
+      "relative_path": "protocols/Wireless/ESPRESSIF_ESP32_Hardware_Design_Guidelines_v1.9.pdf",
+      "applies_to_categories": ["MCU", "RF_WiFi_BLE", "RF_LPWAN_GNSS"]
+    },
+    {
+      "doc_id": "TI_SLLA272D",
+      "code": "TI SLLA272D",
+      "title": "The RS-485 Design Guide",
+      "domain": "Protocols",
+      "issuer": "Texas Instruments",
+      "relative_path": "protocols/RS485/TI_SLLA272D_RS485_Design_Guide.pdf",
+      "applies_to_categories": ["Industrial_Bus"]
+    },
+    {
+      "doc_id": "IPC_ASSEMBLY_CHECKLIST",
+      "code": "IPC Assembly Checklist",
+      "title": "PCB Assembly & DFM Checklist (IPC Reference)",
+      "domain": "International Standards",
+      "issuer": "IPC Reference",
+      "relative_path": "standards/IPC_reference/PCB Assembly Checklist.pdf",
+      "applies_to_categories": ["MCU", "DCDC_BuckBoost", "Motor_Driver", "Display_HMI"]
+    },
+    {
+      "doc_id": "IEC_60664_1",
+      "code": "BS EN IEC 60664-1:2020+A1:2025",
+      "title": "Insulation Coordination for Equipment within Low-Voltage Supply Systems — Part 1",
+      "domain": "International Standards",
+      "issuer": "BSI / IEC",
+      "relative_path": "standards/IEC/BS EN IEC 60664-1-2020+A1-2025--[2026-12-08--03-51-28 PM].pdf",
+      "applies_to_categories": ["Digital_Isolator", "Relay_Switch", "Power_MOSFET", "Motor_Driver"]
+    },
+    {
+      "doc_id": "IEC_61000_4_2",
+      "code": "BS EN IEC 61000-4-2:2025",
+      "title": "Electromagnetic Compatibility (EMC) — Electrostatic Discharge Immunity Test",
+      "domain": "International Standards",
+      "issuer": "BSI / IEC",
+      "relative_path": "standards/IEC/BS EN IEC 61000-4-2-2025--[2026-12-08--03-55-43 PM].pdf",
+      "applies_to_categories": ["ESD_TVS", "USB_Ethernet", "Industrial_Bus", "Display_HMI"]
+    },
+    {
+      "doc_id": "IEC_61082_1",
+      "code": "BS EN 61082-1:2015",
+      "title": "Preparation of Documents Used in Electrotechnology — Part 1: Rules",
+      "domain": "International Standards",
+      "issuer": "BSI / IEC",
+      "relative_path": "standards/IEC/BS EN 61082-1-2015--[2026-12-08--03-55-04 PM].pdf",
+      "applies_to_categories": ["MCU", "FPGA_SoC", "DSP_AI"]
+    }
+  ],
+  "erc_rules": [
+    {
+      "rule_id": "ERC_NO_PMIC",
+      "source": "international_standard",
+      "standard_ref": "IEC 60617 / TI SLVA157",
+      "source_doc_ids": ["TI_SLYT614", "IEC_61082_1"],
+      "enabled": true,
+      "condition": {"type": "no_power_ic"},
+      "text": {
+        "en": "[IEC 60617 / Power] No dedicated Power Management IC selected — ensure external regulated rail matches VDD tolerances (±5%) with reverse-polarity protection.",
+        "zh_CN": "[电源规范 · TI SLVA157 / SLYT614] 未勾选电源管理 IC：请确保外部稳压供电满足各芯片 VDD 容差（±5%）并增加反接保护。",
+        "zh_TW": "[電源規範 · TI SLVA157 / SLYT614] 未勾選電源管理 IC：請確保外部穩壓供電滿足各晶片 VDD 容差（±5%）並增加反接保護。"
+      }
+    },
+    {
+      "rule_id": "ERC_MULTI_VOLTAGE",
+      "source": "international_standard",
+      "standard_ref": "JEDEC JESD8C",
+      "source_doc_ids": ["ST_AN2586"],
+      "enabled": true,
+      "condition": {"type": "multi_voltage"},
+      "text": {
+        "en": "[JEDEC JESD8C · Logic Levels] Multi-voltage domains ({v_str}): add bidirectional level translator (e.g., TI TXS0104E / SN74AXC4T774) on cross-domain I/O to prevent ESD clamp back-powering.",
+        "zh_CN": "[JEDEC JESD8C · 逻辑电平规范] 检测到多电压域 ({v_str})：跨电压域信号线需加双向电平转换器（如 TI TXS0104E / SN74AXC4T774），防止 ESD 钳位二极管倒灌电流。",
+        "zh_TW": "[JEDEC JESD8C · 邏輯電平規範] 偵測到多電壓域 ({v_str})：跨電壓域訊號線需加雙向電平轉換器（如 TI TXS0104E / SN74AXC4T774），防止 ESD 鉗位二極體倒灌電流。"
+      }
+    },
+    {
+      "rule_id": "ERC_SINGLE_VOLTAGE",
+      "source": "international_standard",
+      "standard_ref": "JEDEC JESD8C",
+      "source_doc_ids": ["ST_AN2586"],
+      "enabled": true,
+      "condition": {"type": "single_voltage"},
+      "text": {
+        "en": "[JEDEC JESD8C · Logic Levels] Unified {v_single}V CMOS domain verified across all modules — compliant VIH/VIL noise margins without level shifters.",
+        "zh_CN": "[JEDEC JESD8C · 逻辑电平规范] 全板统一采用 {v_single}V CMOS 逻辑电平，满足 VIH/VIL 噪声裕量要求，无需额外电平转换。",
+        "zh_TW": "[JEDEC JESD8C · 邏輯電平規範] 全板統一採用 {v_single}V CMOS 邏輯電平，滿足 VIH/VIL 雜訊裕量要求，無需額外電平轉換。"
+      }
+    },
+    {
+      "rule_id": "ERC_PDN_DECOUPLING",
+      "source": "international_standard",
+      "standard_ref": "ADI MT-101 / ST AN2586 / TI SLYT614",
+      "source_doc_ids": ["ADI_MT101", "ST_AN2586", "TI_SLYT614"],
+      "enabled": true,
+      "condition": {"type": "always"},
+      "text": {
+        "en": "[ADI MT-101 / ST AN2586 · PDN Decoupling] Place 100 nF X7R MLCC (0402/0603) within 2 mm of every VDD pin plus 4.7–10 µF bulk capacitor per power rail; keep PDN loop inductance <1.5 nH.",
+        "zh_CN": "[ADI MT-101 / ST AN2586 · 电源去耦与 PDN] 每个芯片 VDD 引脚 2 mm 内就近放置 100 nF X7R 陶瓷电容，每路电源轨配置 4.7–10 µF 储能电容，回路电感控制在 1.5 nH 以内。",
+        "zh_TW": "[ADI MT-101 / ST AN2586 · 電源去耦與 PDN] 每個晶片 VDD 腳位 2 mm 內就近放置 100 nF X7R 陶瓷電容，每路電源軌配置 4.7–10 µF 儲能電容，迴路電感控制在 1.5 nH 以內。"
+      }
+    },
+    {
+      "rule_id": "ERC_EMC_DOC",
+      "source": "international_standard",
+      "standard_ref": "ST AN1709 / BS EN 61082-1:2015",
+      "source_doc_ids": ["ST_AN1709", "IEC_61082_1"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["MCU", "FPGA_SoC", "DSP_AI"]},
+      "text": {
+        "en": "[ST AN1709 / BS EN 61082-1:2015 · EMC & Schematic Documentation] Minimize high-frequency return loops over unbroken L2 GND, add RC filter on nRST, and label all reference designators & net classes per IEC 61082-1.",
+        "zh_CN": "[ST AN1709 / BS EN 61082-1:2015 · EMC 与原理图制图规范] 保持 L2 完整参考地平面以压缩高频回流环路，复位引脚 nRST 增加 RC 滤波，并按 IEC 61082-1 规范统一标注位号与网络类。",
+        "zh_TW": "[ST AN1709 / BS EN 61082-1:2015 · EMC 與原理圖製圖規範] 保持 L2 完整參考地平面以壓縮高頻迴流迴路，重設腳位 nRST 增加 RC 濾波，並按 IEC 61082-1 規範統一標註位號與網路類。"
+      }
+    },
+    {
+      "rule_id": "ERC_CRYSTAL_OSC",
+      "source": "international_standard",
+      "standard_ref": "ST AN2867 / ST AN2586",
+      "source_doc_ids": ["ST_AN2586", "ST_AN1709"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["Clock_Timing", "MCU", "FPGA_SoC", "DSP_AI"]},
+      "text": {
+        "en": "[ST AN2867 / AN2586 · Crystal Oscillator] Match load capacitors CL1=CL2=2·(CL−Cstray) (typically 12–18 pF, NP0/C0G), verify negative resistance margin ≥5×ESR, and enclose XTAL with GND guard ring.",
+        "zh_CN": "[ST AN2867 / AN2586 · 晶振振荡回路规范] 负载电容按 CL1=CL2=2·(CL−Cstray) 匹配（典型 12–18 pF NP0/C0G），确保负阻裕量 ≥5×ESR，晶振外围完整包地屏蔽。",
+        "zh_TW": "[ST AN2867 / AN2586 · 晶振振盪迴路規範] 負載電容按 CL1=CL2=2·(CL−Cstray) 匹配（典型 12–18 pF NP0/C0G），確保負阻裕量 ≥5×ESR，晶振外圍完整包地屏蔽。"
+      }
+    },
+    {
+      "rule_id": "ERC_I2C_BUS",
+      "source": "international_standard",
+      "standard_ref": "NXP UM10204 Rev. 7.0",
+      "source_doc_ids": ["ST_AN2586"],
+      "enabled": true,
+      "condition": {"type": "interface_contains", "keywords": ["I2C"]},
+      "text": {
+        "en": "[NXP UM10204 Rev. 7.0 · I²C Bus] Open-drain SDA/SCL require pull-up resistors (2.2–4.7 kΩ for 400 kHz Fast-mode; 1–2 kΩ for 1 MHz Fm+), bus capacitance Cb ≤ 400 pF, and rise time tr ≤ 300 ns.",
+        "zh_CN": "[NXP UM10204 Rev. 7.0 · I²C 总线规范] 开漏 SDA/SCL 须配外部上拉电阻（400 kHz 快速模式 2.2–4.7 kΩ，1 MHz 模式 1–2 kΩ），总线负载电容 Cb ≤ 400 pF，上升时间 tr ≤ 300 ns。",
+        "zh_TW": "[NXP UM10204 Rev. 7.0 · I²C 匯流排規範] 開漏 SDA/SCL 須配外部上拉電阻（400 kHz 快速模式 2.2–4.7 kΩ，1 MHz 模式 1–2 kΩ），匯流排電容 Cb ≤ 400 pF，上升時間 tr ≤ 300 ns。"
+      }
+    },
+    {
+      "rule_id": "ERC_SPI_MEMORY",
+      "source": "international_standard",
+      "standard_ref": "JEDEC JESD79 / TI SPRAAR7J",
+      "source_doc_ids": ["TI_SPRAAR7J"],
+      "enabled": true,
+      "condition": {"type": "interface_or_categories", "keywords": ["SPI"], "categories": ["Memory_Flash", "Memory_RAM"]},
+      "text": {
+        "en": "[JEDEC JESD79 / TI SPRAAR7J · High-Speed SPI·QSPI] Control single-ended impedance to 50 Ω ±10%, insert 22–33 Ω series damping resistors near SCLK/DQS source, and match data/clock group skew within ±2.0 mm.",
+        "zh_CN": "[JEDEC JESD79 / TI SPRAAR7J · 高速 SPI·QSPI 规范] 单端走线阻抗控制 50 Ω ±10%，SCLK/DQS 源端串联 22–33 Ω 阻尼电阻抑制振铃，数据与时钟组等长误差 ≤ ±2.0 mm。",
+        "zh_TW": "[JEDEC JESD79 / TI SPRAAR7J · 高速 SPI·QSPI 規範] 單端走線阻抗控制 50 Ω ±10%，SCLK/DQS 源端串聯 22–33 Ω 阻尼電阻抑制振鈴，資料與時脈組等長誤差 ≤ ±2.0 mm。"
+      }
+    },
+    {
+      "rule_id": "ERC_CAN_BUS",
+      "source": "international_standard",
+      "standard_ref": "ISO 11898-2 / TI SLLA270 / TI SLLA479",
+      "source_doc_ids": ["TI_SLLA270", "TI_SLLA479"],
+      "enabled": true,
+      "condition": {"type": "interface_contains", "keywords": ["CAN"]},
+      "text": {
+        "en": "[ISO 11898-2 / TI SLLA270 · SLLA479 · CAN/CAN FD] Route CAN_H/CAN_L as 120 Ω differential pair with split termination (2×60 Ω + 4.7 nF/50 V to GND), common-mode choke at bus entry, and loop-delay budget verified for isolated CAN FD.",
+        "zh_CN": "[ISO 11898-2 / TI SLLA270 · SLLA479 · 高速 CAN / CAN FD] CAN_H/CAN_L 按 120 Ω 差分阻抗布线，终端采用分裂匹配（2×60 Ω + 4.7 nF/50 V 接地）并串共模电感，隔离 CAN FD 须校核环路延时预算。",
+        "zh_TW": "[ISO 11898-2 / TI SLLA270 · SLLA479 · 高速 CAN / CAN FD] CAN_H/CAN_L 按 120 Ω 差分阻抗佈線，終端採用分裂匹配（2×60 Ω + 4.7 nF/50 V 接地）並串共模電感，隔離 CAN FD 須校核迴路延時預算。"
+      }
+    },
+    {
+      "rule_id": "ERC_RS485_BUS",
+      "source": "international_standard",
+      "standard_ref": "TIA/EIA-485-A / TI SLLA272D",
+      "source_doc_ids": ["TI_SLLA272D"],
+      "enabled": true,
+      "condition": {"type": "interface_contains", "keywords": ["RS485"]},
+      "text": {
+        "en": "[TIA/EIA-485-A / TI SLLA272D · RS-485] Terminate A/B differential pair with 120 Ω resistor, add 560 Ω–1 kΩ failsafe pull-up/down bias resistors, and clamp with SM712 asymmetric TVS (-7 V to +12 V).",
+        "zh_CN": "[TIA/EIA-485-A / TI SLLA272D · RS-485 规范] A/B 差分对按 120 Ω 阻抗匹配，增加 560 Ω–1 kΩ 失效安全偏置电阻，端口配 SM712 非对称 TVS（-7 V ~ +12 V）防浪涌。",
+        "zh_TW": "[TIA/EIA-485-A / TI SLLA272D · RS-485 規範] A/B 差分對按 120 Ω 阻抗匹配，增加 560 Ω–1 kΩ 失效安全偏置電阻，連接埠配 SM712 非對稱 TVS（-7 V ~ +12 V）防突波。"
+      }
+    },
+    {
+      "rule_id": "ERC_USB_BUS",
+      "source": "international_standard",
+      "standard_ref": "USB-IF 2.0 / ST AN4879",
+      "source_doc_ids": ["ST_AN4879", "TI_SLVA680A"],
+      "enabled": true,
+      "condition": {"type": "interface_contains", "keywords": ["USB"]},
+      "text": {
+        "en": "[USB-IF 2.0 / ST AN4879 · USB Interface] Control D+/D− differential impedance to 90 Ω ±10% (intra-pair skew ≤ 1.5 mm); pull down CC1/CC2 with dual 5.1 kΩ (1%) resistors for UFP sink and add <0.5 pF ESD diode.",
+        "zh_CN": "[USB-IF 2.0 / ST AN4879 · USB 接口规范] D+/D− 差分阻抗控制为 90 Ω ±10%（对内等长误差 ≤ 1.5 mm）；Type-C 受电端 CC1/CC2 各接 5.1 kΩ（1%）下拉电阻并配 <0.5 pF 低容值 ESD。",
+        "zh_TW": "[USB-IF 2.0 / ST AN4879 · USB 介面規範] D+/D− 差分阻抗控制為 90 Ω ±10%（對內等長誤差 ≤ 1.5 mm）；Type-C 受電端 CC1/CC2 各接 5.1 kΩ（1%）下拉電阻並配 <0.5 pF 低容值 ESD。"
+      }
+    },
+    {
+      "rule_id": "ERC_ETHERNET",
+      "source": "international_standard",
+      "standard_ref": "IEEE 802.3 / TI SNLA387",
+      "source_doc_ids": ["TI_SNLA387"],
+      "enabled": true,
+      "condition": {"type": "interface_contains", "keywords": ["ETH"]},
+      "text": {
+        "en": "[IEEE 802.3 / TI SNLA387 · Ethernet PHY] Route MDI differential pairs at 100 Ω ±10%, place magnetics within 25 mm of RJ45 with Bob-Smith termination (75 Ω + 1 nF/2 kV), and keep chassis GND isolated.",
+        "zh_CN": "[IEEE 802.3 / TI SNLA387 · 以太网物理层] MDI 差分对按 100 Ω ±10% 阻抗布线，网络变压器距 RJ45 ≤25 mm 并配 Bob-Smith 终端（75 Ω + 1 nF/2 kV），外壳地与数字地隔离。",
+        "zh_TW": "[IEEE 802.3 / TI SNLA387 · 乙太網實體層] MDI 差分對按 100 Ω ±10% 阻抗佈線，網路變壓器距 RJ45 ≤25 mm 並配 Bob-Smith 終端（75 Ω + 1 nF/2 kV），外殼地與數位地隔離。"
+      }
+    },
+    {
+      "rule_id": "ERC_RF_WIRELESS",
+      "source": "international_standard",
+      "standard_ref": "FCC Part 15 / ETSI EN 300 328 / Espressif ESP32 HW v1.9",
+      "source_doc_ids": ["ESPRESSIF_ESP32_HW"],
+      "enabled": true,
+      "condition": {"type": "emi_zones_any", "zones": ["RF", "RF_Digital"]},
+      "text": {
+        "en": "[FCC Part 15 / ETSI EN 300 328 / Espressif ESP32 v1.9 · RF] Design 50 Ω GCPW RF feedline with π-matching network, keep full-layer copper clearance under antenna, and stitch GND vias every λ/20 (~2.5 mm).",
+        "zh_CN": "[FCC Part 15 / ETSI EN 300 328 / Espressif ESP32 v1.9 · 射频规范] 天线馈线采用 50 Ω 共面波导并预留 π 型匹配网络，天线辐射区正下方全层净空禁铺铜，沿馈线每 2.5 mm 打地过孔屏蔽。",
+        "zh_TW": "[FCC Part 15 / ETSI EN 300 328 / Espressif ESP32 v1.9 · 射頻規範] 天線饋線採用 50 Ω 共面波導並預留 π 型匹配網路，天線輻射區正下方全層淨空禁鋪銅，沿饋線每 2.5 mm 打地過孔屏蔽。"
+      }
+    },
+    {
+      "rule_id": "ERC_ISOLATION",
+      "source": "international_standard",
+      "standard_ref": "BS EN IEC 60664-1:2020+A1:2025 / UL 1577 / IEC 62368-1",
+      "source_doc_ids": ["IEC_60664_1", "TI_SLLA479"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["Digital_Isolator", "Relay_Switch"]},
+      "text": {
+        "en": "[BS EN IEC 60664-1:2020+A1:2025 / UL 1577 · Reinforced Isolation] Maintain ≥4.0 mm (basic) / ≥8.0 mm (reinforced) copper-free creepage & clearance across isolation barrier; bridge EMI return only via Y1/Y2 safety cap.",
+        "zh_CN": "[BS EN IEC 60664-1:2020+A1:2025 / UL 1577 · 安规与电气隔离] 隔离带下方所有板层严禁走线或铺铜，保证基本绝缘 ≥4.0 mm / 加强绝缘 ≥8.0 mm 爬电与电气间隙，跨隔离 EMI 回流仅允许使用安规 Y 电容。",
+        "zh_TW": "[BS EN IEC 60664-1:2020+A1:2025 / UL 1577 · 安規與電氣隔離] 隔離帶下方所有板層嚴禁走線或鋪銅，確保基本絕緣 ≥4.0 mm / 加強絕緣 ≥8.0 mm 爬電與電氣間隙，跨隔離 EMI 迴流僅允許使用安規 Y 電容。"
+      }
+    },
+    {
+      "rule_id": "ERC_POWER_STAGE",
+      "source": "international_standard",
+      "standard_ref": "TI SLVA773 / TI SLYT614 / Infineon AN2015-10",
+      "source_doc_ids": ["TI_SLVA773", "TI_SLYT614"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["Motor_Driver", "Power_MOSFET"]},
+      "text": {
+        "en": "[TI SLVA773 / SLYT614 · Gate Drive & Power Stage] Minimize high-di/dt gate-drive loop (<15 mm), add 4.7–22 Ω gate resistor + antiparallel turn-off diode, and use Kelvin 4-wire shunt sensing.",
+        "zh_CN": "[TI SLVA773 / SLYT614 · 功率驱动与开关环路] 栅极驱动高 di/dt 环路长度控制在 15 mm 内，串联 4.7–22 Ω 栅极电阻抑制米勒振荡，检流电阻采用四线开尔文采样并单点汇聚 PGND。",
+        "zh_TW": "[TI SLVA773 / SLYT614 · 功率驅動與開關迴路] 閘極驅動高 di/dt 迴路長度控制在 15 mm 內，串聯 4.7–22 Ω 閘極電阻抑制米勒振盪，檢流電阻採用四線開爾文取樣並單點匯聚 PGND。"
+      }
+    },
+    {
+      "rule_id": "ERC_ANALOG_GROUNDING",
+      "source": "international_standard",
+      "standard_ref": "ADI MT-031 / MT-101 / AN-1142",
+      "source_doc_ids": ["ADI_MT031", "ADI_MT101", "ADI_AN1142", "ADI_MIXED_SIGNAL"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["ADC_DAC", "OpAmp_AFE"]},
+      "text": {
+        "en": "[ADI MT-031 / MT-101 / AN-1142 · Precision Analog & Grounding] Partition quiet analog zone over unified ground plane (no split-slot crossing), add RC anti-aliasing filter before ADC inputs, and decouple VREF with low-ESR 10 µF + 100 nF.",
+        "zh_CN": "[ADI MT-031 / MT-101 / AN-1142 · 精密模拟与接地规范] 模拟与数字器件分区布局并共用完整参考地（信号线禁止跨地缝），ADC 输入端配置 RC 抗混叠滤波，VREF 基准源采用低 ESR 10 µF + 100 nF 就近去耦。",
+        "zh_TW": "[ADI MT-031 / MT-101 / AN-1142 · 精密類比與接地規範] 類比與數位元件分區佈局並共用完整參考地（訊號線禁止跨地縫），ADC 輸入端配置 RC 抗混疊濾波，VREF 基準源採用低 ESR 10 µF + 100 nF 就近去耦。"
+      }
+    },
+    {
+      "rule_id": "ERC_BMS_SAFETY",
+      "source": "international_standard",
+      "standard_ref": "JEITA / IEC 62133",
+      "source_doc_ids": ["TI_SLVA773"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["PMIC_BMS"]},
+      "text": {
+        "en": "[JEITA / IEC 62133 · Li-Ion Battery Safety] Connect 10 kΩ (B=3435K) NTC thermistor to TS pin for 0–45°C charge window protection, add input reverse-polarity P-MOSFET, and place BAT sense trace directly to pack terminal.",
+        "zh_CN": "[JEITA / IEC 62133 · 锂电池充放电安规] TS 温度监测引脚接入 10 kΩ（B=3435K）NTC 热敏电阻实现 0–45℃ 充放电保护，输入级增加防反接保护，BAT 电压检测线采用开尔文直连电池焊盘。",
+        "zh_TW": "[JEITA / IEC 62133 · 鋰電池充放電安規] TS 溫度監測腳位接入 10 kΩ（B=3435K）NTC 熱敏電阻實現 0–45℃ 充放電保護，輸入級增加防反接保護，BAT 電壓偵測線採用開爾文直連電池焊盤。"
+      }
+    },
+    {
+      "rule_id": "ERC_AUDIO_VIDEO",
+      "source": "international_standard",
+      "standard_ref": "MIPI D-PHY / TI SPRAAR7J",
+      "source_doc_ids": ["TI_SPRAAR7J", "ADI_MIXED_SIGNAL"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["Audio_Video"]},
+      "text": {
+        "en": "[MIPI D-PHY / TI SPRAAR7J · Audio & Video Integrity] Route MIPI CSI-2 lanes as 100 Ω ±10% differential pairs (inter-lane skew ≤ 1.0 mm); shield I²S MCLK/BCLK with GND guard traces and 33 Ω series damping.",
+        "zh_CN": "[MIPI D-PHY / TI SPRAAR7J · 音视频完整性规范] MIPI CSI-2 摄像头差分通道按 100 Ω ±10% 阻抗控等长（通道间偏差 ≤ 1.0 mm）；I²S MCLK/BCLK 音频时钟串接 33 Ω 阻尼并两侧包地。",
+        "zh_TW": "[MIPI D-PHY / TI SPRAAR7J · 音視訊完整性規範] MIPI CSI-2 攝影機差分通道按 100 Ω ±10% 阻抗控等長（通道間偏差 ≤ 1.0 mm）；I²S MCLK/BCLK 音訊時脈串接 33 Ω 阻尼並兩側包地。"
+      }
+    },
+    {
+      "rule_id": "ERC_ESD_SURGE",
+      "source": "international_standard",
+      "standard_ref": "BS EN IEC 61000-4-2:2025 / TI SLVA680A",
+      "source_doc_ids": ["IEC_61000_4_2", "TI_SLVA680A"],
+      "enabled": true,
+      "condition": {"type": "categories_any", "categories": ["ESD_TVS"]},
+      "text": {
+        "en": "[BS EN IEC 61000-4-2:2025 / TI SLVA680A · ESD & Surge] Place TVS/ESD arrays directly at external I/O connector entry (Contact ±8 kV / Air ±15 kV) with straight flow-through routing (zero stub) and dual GND vias.",
+        "zh_CN": "[BS EN IEC 61000-4-2:2025 / TI SLVA680A · 静电与浪涌防护] TVS/ESD 阵列紧贴外部接口入口放置（满足接触 ±8 kV / 空气 ±15 kV），采用直穿式无分支（Zero-Stub）走线并配双过孔直下地平面。",
+        "zh_TW": "[BS EN IEC 61000-4-2:2025 / TI SLVA680A · 靜電與突波防護] TVS/ESD 陣列緊貼外部介面入口放置（滿足接觸 ±8 kV / 空氣 ±15 kV），採用直穿式無分支（Zero-Stub）走線並配雙過孔直下地平面。"
+      }
+    }
+  ],
+  "layout_rules": {
+    "stackup_rule": {
+      "rule_id": "LAY_STACKUP_IPC2221B",
+      "standard_ref": "IPC-2221B / IPC Assembly Checklist",
+      "source_doc_ids": ["IPC_ASSEMBLY_CHECKLIST", "ST_AN1709"],
+      "text": {
+        "en": "[IPC-2221B · {layers}-Layer Stackup] Board {board_w}×{board_h} mm ({bom_count} modules, {total_mw} mW): {layers}-layer stackup with solid L2 GND plane; HPWL {hpwl} mm, overlap {overlap} mm².",
+        "zh_CN": "[IPC-2221B · {layers}层叠层与板框] 当前方案 {board_w}×{board_h} mm（{bom_count} 个模块，总功耗 {total_mw} mW）：推荐 {layers} 层板并保证 L2 完整参考地平面；SA 优化线长 {hpwl} mm，器件禁布区重叠 {overlap} mm²。",
+        "zh_TW": "[IPC-2221B · {layers}層疊層與板框] 目前方案 {board_w}×{board_h} mm（{bom_count} 個模組，總功耗 {total_mw} mW）：推薦 {layers} 層板並確保 L2 完整參考地平面；SA 最佳化線長 {hpwl} mm，元件禁佈區重疊 {overlap} mm²。"
+      }
+    },
+    "category_rules": [
+      {
+        "rule_id": "LAY_COMPUTE_CORE",
+        "categories": ["MCU", "FPGA_SoC", "DSP_AI"],
+        "source_doc_ids": ["ST_AN2586", "ST_AN1709", "ESPRESSIF_ESP32_HW", "ADI_MT101"],
+        "doc_resolver": "compute",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] At {pos} ({i_ma} mA): VDD trace ≥{w_mil} mil (IPC-2152); 100 nF 0402 decoupling within 1.5 mm of every VDD pin; {vias} GND thermal vias under pad.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 位于 {pos}（约 {i_ma} mA）：按 IPC-2152 供电线宽 ≥{w_mil} mil；每组 VDD 引脚 1.5 mm 内放置 100 nF 0402 去耦电容，底部散热焊盘打 {vias} 颗过孔直连 L2 地平面。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 位於 {pos}（約 {i_ma} mA）：按 IPC-2152 供電線寬 ≥{w_mil} mil；每組 VDD 腳位 1.5 mm 內放置 100 nF 0402 去耦電容，底部散熱焊盤打 {vias} 顆過孔直連 L2 地平面。"
+        }
+      },
+      {
+        "rule_id": "LAY_MEMORY",
+        "categories": ["Memory_Flash", "Memory_RAM"],
+        "source_doc_ids": ["TI_SPRAAR7J"],
+        "doc_default": "JEDEC / TI SPRAAR7J",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] At {pos}: length-match {interface} data/clock group within ±2 mm, 50 Ω single-ended impedance, 22 Ω series damping on CLK.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 位于 {pos}：{interface} 数据与时钟组等长误差控制在 ±2 mm 内，单端 50 Ω 阻抗控制，时钟线串接 22 Ω 源端匹配电阻。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 位於 {pos}：{interface} 資料與時脈組等長誤差控制在 ±2 mm 內，單端 50 Ω 阻抗控制，時脈線串接 22 Ω 源端匹配電阻。"
+        }
+      },
+      {
+        "rule_id": "LAY_PMIC_BMS",
+        "categories": ["PMIC_BMS"],
+        "source_doc_ids": ["TI_SLVA773", "TI_SLYT614"],
+        "doc_default": "JEITA / IEC 62133 / TI SLVA773",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] BMS at {pos} ({i_ma} mA): route BAT/SYS power paths ≥{w_mil_25} mil, Kelvin-connect BAT sense & 10 kΩ NTC thermistor away from inductor heat, add {vias} thermal vias.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 锂电管理位于 {pos}（{i_ma} mA）：BAT/SYS 充放电主路 ≥{w_mil_25} mil，电池采样线与 10 kΩ NTC 热敏电阻避开电感热源做开尔文直连，配 {vias} 颗散热过孔。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 鋰電管理位於 {pos}（{i_ma} mA）：BAT/SYS 充放電主路 ≥{w_mil_25} mil，電池取樣線與 10 kΩ NTC 熱敏電阻避開電感熱源做開爾文直連，配 {vias} 顆散熱過孔。"
+        }
+      },
+      {
+        "rule_id": "LAY_LDO",
+        "categories": ["LDO_Regulator"],
+        "source_doc_ids": ["ADI_MT101", "ADI_MIXED_SIGNAL"],
+        "doc_resolver": "power",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Low-noise LDO at {pos} ({i_ma} mA): place 1–10 µF X7R Cin/Cout within 2 mm of IN/OUT pins, isolate analog return from switching PGND.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 低噪 LDO 位于 {pos}（{i_ma} mA）：输入/输出陶瓷电容（1–10 µF X7R）距引脚 ≤2 mm，模拟负载回流地与开关电源 PGND 隔离。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 低噪 LDO 位於 {pos}（{i_ma} mA）：輸入/輸出陶瓷電容（1–10 µF X7R）距腳位 ≤2 mm，類比負載迴流地與開關電源 PGND 隔離。"
+        }
+      },
+      {
+        "rule_id": "LAY_DCDC",
+        "categories": ["DCDC_BuckBoost"],
+        "source_doc_ids": ["TI_SLVA773", "TI_SLYT614"],
+        "doc_resolver": "power",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Switching Buck/Boost at {pos} (heat {thermal_mw} mW): keep SW node <8 mm², place Cin on top layer without vias, output pour ≥{w_mil_25} mil + {vias} thermal vias; route FB away from inductor.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 开关电源位于 {pos}（热耗 {thermal_mw} mW）：SW 开关节点铺铜压缩在 8 mm² 内，输入电容 Cin 同层紧贴不打过孔，输出铜皮 ≥{w_mil_25} mil + {vias} 颗散热过孔，FB 反馈线远离电感。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 開關電源位於 {pos}（熱耗 {thermal_mw} mW）：SW 開關節點鋪銅壓縮在 8 mm² 內，輸入電容 Cin 同層緊貼不打過孔，輸出銅皮 ≥{w_mil_25} mil + {vias} 顆散熱過孔，FB 回授線遠離電感。"
+        }
+      },
+      {
+        "rule_id": "LAY_RF",
+        "categories": ["RF_WiFi_BLE", "RF_LPWAN_GNSS"],
+        "source_doc_ids": ["ESPRESSIF_ESP32_HW"],
+        "doc_resolver": "rf",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Edge-placed at {pos}: 50 Ω GCPW RF feedline with π-matching pads, ≥5 mm all-layer antenna keepout, GND via fence every 2.5 mm.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 板边布局于 {pos}：射频馈线按 50 Ω 共面波导控阻抗并预留 π 型匹配焊盘，天线区全层 ≥5 mm 净空禁铺铜，两侧每 2.5 mm 打接地屏蔽过孔。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 板邊佈局於 {pos}：射頻饋線按 50 Ω 共面波導控阻抗並預留 π 型匹配焊盤，天線區全層 ≥5 mm 淨空禁鋪銅，兩側每 2.5 mm 打接地屏蔽過孔。"
+        }
+      },
+      {
+        "rule_id": "LAY_MOTOR_MOSFET",
+        "categories": ["Motor_Driver", "Power_MOSFET"],
+        "source_doc_ids": ["TI_SLVA773", "TI_SLYT614"],
+        "doc_resolver": "motor",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] High-current stage at {pos} ({i_ma} mA, heat {thermal_mw} mW): ≥{w_mil_35} mil / 2 oz pour for phase traces, gate loop <15 mm, Kelvin shunt sense, PGND star-ground.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 大功率级位于 {pos}（{i_ma} mA，热耗 {thermal_mw} mW）：相线与母线采用 ≥{w_mil_35} mil（推荐 2 oz）铺铜，栅极环路 <15 mm，检流电阻做四线开尔文采样，PGND 单点星型接地。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 大功率級位於 {pos}（{i_ma} mA，熱耗 {thermal_mw} mW）：相線與母線採用 ≥{w_mil_35} mil（推薦 2 oz）鋪銅，閘極迴路 <15 mm，檢流電阻做四線開爾文取樣，PGND 單點星型接地。"
+        }
+      },
+      {
+        "rule_id": "LAY_RELAY",
+        "categories": ["Relay_Switch"],
+        "source_doc_ids": ["IEC_60664_1"],
+        "doc_default": "BS EN IEC 60664-1:2020+A1:2025 / IPC-2221B",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Load/SSR switch at {pos}: keep ≥3.0 mm clearance between high-voltage load contacts and low-voltage logic coil, add milled slot if AC >50 Vrms.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 负载开关/继电器位于 {pos}：高压触点与低压控制侧保持 ≥3.0 mm 电气间隙，若接入 >50 Vrms 交流负载须加开安规隔离铣槽。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 負載開關/繼電器位於 {pos}：高壓觸點與低壓控制側保持 ≥3.0 mm 電氣間隙，若接入 >50 Vrms 交流負載須加開安規隔離銑槽。"
+        }
+      },
+      {
+        "rule_id": "LAY_ANALOG_AFE",
+        "categories": ["ADC_DAC", "OpAmp_AFE"],
+        "source_doc_ids": ["ADI_MT031", "ADI_MT101", "ADI_AN1142", "ADI_MIXED_SIGNAL"],
+        "doc_default": "ADI MT-031 / MT-101 / AN-1142",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Precision analog at {pos}: keep ≥25 mm from switching nodes; place RC anti-aliasing filter & VREF cap ≤3 mm from pins; route differential inputs symmetrically over solid L2 GND.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 精密模拟前端位于 {pos}：距开关电源 ≥25 mm；RC 抗混叠滤波与 VREF 去耦电容距引脚 ≤3 mm，差分模拟输入严格对称走线并完整参考 L2 地平面。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 精密類比前端位於 {pos}：距開關電源 ≥25 mm；RC 抗混疊濾波與 VREF 去耦電容距腳位 ≤3 mm，差分類比輸入嚴格對稱走線並完整參考 L2 地平面。"
+        }
+      },
+      {
+        "rule_id": "LAY_AUDIO_VIDEO",
+        "categories": ["Audio_Video"],
+        "source_doc_ids": ["TI_SPRAAR7J", "ADI_MIXED_SIGNAL"],
+        "doc_default": "MIPI D-PHY / TI SPRAAR7J",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] A/V stage at {pos}: match MIPI 100 Ω diff pairs within ±1.0 mm; guard-shield I²S MCLK/BCLK with GND traces and place analog audio return separate from digital spikes.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 音视频模块位于 {pos}：MIPI 100 Ω 差分对等长误差 ≤ ±1.0 mm；I²S MCLK/BCLK 时钟两侧包地屏蔽，模拟音频回流地避开高速数字噪声区。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 音視訊模組位於 {pos}：MIPI 100 Ω 差分對等長誤差 ≤ ±1.0 mm；I²S MCLK/BCLK 時脈兩側包地屏蔽，類比音訊迴流地避開高速數位雜訊區。"
+        }
+      },
+      {
+        "rule_id": "LAY_SENSORS",
+        "categories": ["IMU_Motion", "Env_Sensor"],
+        "source_doc_ids": ["ADI_MT031"],
+        "doc_resolver": "sensor",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Sensor zone at {pos}: keep away from heat sources & mounting stress; add 1.0 mm thermal relief U-slot around env sensor; route {interface} over solid L2 GND.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 传感区位于 {pos}：远离热源与板边安装应力点，温湿度器件四周建议开 1.0 mm 热隔离 U 型槽，{interface} 走线完整参考 L2 地平面。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 感測區位於 {pos}：遠離熱源與板邊安裝應力點，溫濕度元件四周建議開 1.0 mm 熱隔離 U 型槽，{interface} 走線完整參考 L2 地平面。"
+        }
+      },
+      {
+        "rule_id": "LAY_ISOLATOR",
+        "categories": ["Digital_Isolator"],
+        "source_doc_ids": ["IEC_60664_1", "TI_SLLA479"],
+        "doc_default": "BS EN IEC 60664-1:2020+A1:2025 / UL 1577",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Isolation barrier at {pos}: enforce ≥4.0 mm (basic) / ≥8.0 mm (reinforced) all-layer copper keepout directly beneath package; bridge GND1/GND2 only via safety Y-cap.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 数字隔离带位于 {pos}：器件正下方全板层严格净空禁铺铜，确保 ≥4.0 mm（基本）/ ≥8.0 mm（加强）爬电距离，原副边地仅允许通过安规 Y 电容桥接。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 數位隔離帶位於 {pos}：元件正下方全板層嚴格淨空禁鋪銅，確保 ≥4.0 mm（基本）/ ≥8.0 mm（加強）爬電距離，原副邊地僅允許透過安規 Y 電容橋接。"
+        }
+      },
+      {
+        "rule_id": "LAY_BUS_IO",
+        "categories": ["Industrial_Bus", "USB_Ethernet"],
+        "source_doc_ids": ["TI_SLLA270", "TI_SLLA479", "TI_SLLA272D", "ST_AN4879", "TI_SNLA387"],
+        "doc_resolver": "bus",
+        "text": {
+          "en": "[{rd} · {mpn} | {std}] High-speed/bus interface at {pos}: tightly couple differential pair with intra-pair skew ≤1.5 mm, avoid 90° bends and layer-change vias without adjacent GND return vias.",
+          "zh_CN": "[{rd} · {mpn} | {std}] 通信接口位于 {pos}：差分对紧密耦合且对内等长误差 ≤1.5 mm，禁止 90° 直角拐弯，若必须换层须在过孔旁成对放置回流地过孔。",
+          "zh_TW": "[{rd} · {mpn} | {std}] 通訊介面位於 {pos}：差分對緊密耦合且對內等長誤差 ≤1.5 mm，禁止 90° 直角拐彎，若必須換層須在過孔旁成對放置迴流地過孔。"
+        }
+      },
+      {
+        "rule_id": "LAY_CLOCK",
+        "categories": ["Clock_Timing"],
+        "source_doc_ids": ["ST_AN2586", "ST_AN1709"],
+        "doc_default": "ST AN2867 / AN2586",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Place within 5 mm of MCU OSC pins, keep XTAL traces <10 mm & symmetrical, surround crystal & load caps with GND guard ring, zero traces underneath.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 紧贴主控 OSC 引脚 5 mm 内放置，晶振走线 <10 mm 且对称等长，外围做包地屏蔽环，正下方内层禁止任何信号线穿越。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 緊貼主控 OSC 腳位 5 mm 內放置，晶振走線 <10 mm 且對稱等長，外圍做包地屏蔽環，正下方內層禁止任何訊號線穿越。"
+        }
+      },
+      {
+        "rule_id": "LAY_ESD_HMI",
+        "categories": ["ESD_TVS", "Display_HMI"],
+        "source_doc_ids": ["IEC_61000_4_2", "TI_SLVA680A"],
+        "doc_default": "BS EN IEC 61000-4-2:2025 / TI SLVA680A",
+        "text": {
+          "en": "[{rd} · {mpn} | {doc}] Perimeter-placed at {pos}: route external I/O straight through TVS/ESD pads with zero stub before entering digital core; place dual GND vias next to cathode.",
+          "zh_CN": "[{rd} · {mpn} | {doc}] 板边布局于 {pos}：外部信号线先直穿 TVS/ESD 焊盘（无分支 Stub）再进入主控区，阴极就近打双过孔直下地平面。",
+          "zh_TW": "[{rd} · {mpn} | {doc}] 板邊佈局於 {pos}：外部訊號線先直穿 TVS/ESD 焊盤（無分支 Stub）再進入主控區，陰極就近打雙過孔直下地平面。"
+        }
+      }
+    ]
+  },
+  "enterprise_custom_rules": [
+    {
+      "rule_id": "ENT_DFM_001",
+      "scope": "layout",
+      "source": "enterprise_policy",
+      "standard_ref": "Enterprise DFM / IPC Assembly Checklist",
+      "source_doc_ids": ["IPC_ASSEMBLY_CHECKLIST", "KICAD_GUIDE"],
+      "enabled": true,
+      "condition": {"type": "always"},
+      "text": {
+        "en": "[Enterprise DFM · ENT-DFM-001 | IPC Assembly Checklist] Maintain ≥0.15 mm (6 mil) min trace/space for standard 4-layer SMT, ≥3.0 mm board-edge keepout for V-cut panelization, and 3 global optical fiducials.",
+        "zh_CN": "[企业 DFM 规范 · ENT-DFM-001 | IPC Assembly Checklist] 标准四层 SMT 量产板保持最小线宽/线距 ≥6 mil（0.15 mm），V-Cut 拼板边缘预留 ≥3.0 mm 禁布区，并放置 3 颗全局光学定位点（Fiducial）。",
+        "zh_TW": "[企業 DFM 規範 · ENT-DFM-001 | IPC Assembly Checklist] 標準四層 SMT 量產板保持最小線寬/線距 ≥6 mil（0.15 mm），V-Cut 拼板邊緣預留 ≥3.0 mm 禁佈區，並放置 3 顆全域光學定位點（Fiducial）。"
+      }
+    },
+    {
+      "rule_id": "ENT_BOM_002",
+      "scope": "erc",
+      "source": "enterprise_policy",
+      "standard_ref": "Enterprise BOM & Supply-Chain Policy",
+      "source_doc_ids": ["IPC_ASSEMBLY_CHECKLIST"],
+      "enabled": true,
+      "condition": {"type": "always"},
+      "text": {
+        "en": "[Enterprise Policy · ENT-BOM-002] All {bom_count} BOM components must retain pin-compatible second-source alternates and ≥15°C junction temperature derating margin prior to EVT release.",
+        "zh_CN": "[企业研发规范 · ENT-BOM-002] 当前 BOM 共 {bom_count} 颗核心器件，在 EVT 投板前须确认关键物料具备 Pin-to-Pin 备选料，并留出 ≥15°C 结温降额裕量。",
+        "zh_TW": "[企業研發規範 · ENT-BOM-002] 目前 BOM 共 {bom_count} 顆核心元件，在 EVT 投板前須確認關鍵物料具備 Pin-to-Pin 備選料，並留出 ≥15°C 結溫降額裕量。"
+      }
+    }
+  ]
+}
